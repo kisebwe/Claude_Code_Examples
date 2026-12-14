@@ -1,0 +1,6 @@
+
+#1
+Create a .claude/settings.local.json file to manage local permissions for this project.
+Allow Git status, Git branch, Git add, Git commit and Git push commands.
+Do not commit this configuration file to Git.
+
