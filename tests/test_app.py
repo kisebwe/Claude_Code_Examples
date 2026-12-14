@@ -27,5 +27,16 @@ class AppTestCase(unittest.TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertIn(b'Course Details', response.data)
 
+    def test_course_shows_details(self):
+        response = self.app.get('/course/2')
+        self.assertEqual(response.status_code, 200)
+        self.assertIn(b'Web Development with Flask', response.data)
+        self.assertIn(b'Jane Smith', response.data)
+        self.assertIn(b'Routing', response.data)
+
+    def test_course_not_found(self):
+        for path in ('/course/0', '/course/99', '/course/abc'):
+            self.assertEqual(self.app.get(path).status_code, 404, path)
+
 if __name__ == '__main__':
     unittest.main()
