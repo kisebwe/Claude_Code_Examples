@@ -1,7 +1,17 @@
-from flask import render_template
+from flask import abort, render_template
+
+from models import courses
+
 
 def index():
     return render_template('index.html')
 
+
 def course(course_id):
-    return render_template('course.html', course_id=course_id)
+    try:
+        index = int(course_id) - 1
+    except ValueError:
+        abort(404)
+    if index < 0 or index >= len(courses):
+        abort(404)
+    return render_template('course.html', course=courses[index], course_id=course_id)
