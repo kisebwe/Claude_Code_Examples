@@ -4,3 +4,15 @@ Create a .claude/settings.local.json file to manage local permissions for this p
 Allow Git status, Git branch, Git add, Git commit and Git push commands.
 Do not commit this configuration file to Git.
 
+# to see token usage
+/statusline set up a status line to show usage of context, tokens, current branch and model used
+
+# Claude mode 
+| Mode | Claude can edit files? | What does this mode do? | You approve changes? |
+|---|---|---|---|
+| Normal (default) | ✅ Yes | Claude edits files after requesting your approval when required. | ✅ Yes, one by one |
+| Accept Edits ON | ✅ Yes | Claude edits files automatically without asking for approval for each edit. | ❌ No, auto-approved |
+| Plan Mode ON | ❌ No | Claude analyzes the codebase and prepares an implementation plan before making changes. | N/A — review plan first |
+
+#taks.md 
+Make a plan and taks.md ile to track the changes - implement a ..... (whatever)

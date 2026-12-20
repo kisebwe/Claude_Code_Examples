@@ -13,4 +13,5 @@ courses = [
     Course("Introduction to Python", "Learn the basics of Python programming.", "John Doe", "4 weeks", ["Syntax", "Data types", "Functions"]),
     Course("Web Development with Flask", "Build web applications using Flask.", "Jane Smith", "6 weeks", ["Routing", "Templates", "Testing"]),
     Course("Data Science Fundamentals", "An introduction to data science concepts and tools.", "Alice Johnson", "8 weeks", ["Statistics", "Pandas", "Visualization"]),
+    Course("Go Programming Essentials", "Learn to build fast, concurrent programs with Go.", "Bob Martinez", "5 weeks", ["Goroutines", "Channels", "Interfaces"]),
 ]
