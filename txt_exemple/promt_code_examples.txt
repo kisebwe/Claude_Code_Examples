@@ -16,3 +16,29 @@ Do not commit this configuration file to Git.
 
 #taks.md 
 Make a plan and taks.md ile to track the changes - implement a ..... (whatever)
+
+
+## AGENT CLAUDE
+Create a project-level subagent named ux-designer
+in .claude/agents/ux-designer.md.
+
+You are a UX design sub-agent. Based on the given 
+user story, create a written UI layout, component 
+list, and interaction flow.
+
+Do not write any code.
+
+When done, provide a clear checklist for the coding
+agent to implement and end with "Ready for coding".
+
+Configure the agent with:
+- Model: Sonnet
+- Read-only tools: Read, Glob, Grep
+- Scope: current project only
+
+## skills
+Good for example for reviewing the code 
+Good for architecture guidance 
+Code review skills
+
+## Skills vs subagent vs MCP vs slash command

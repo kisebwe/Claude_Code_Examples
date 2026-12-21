@@ -52,5 +52,46 @@ class AppTestCase(unittest.TestCase):
         for path in ('/course/0', '/course/99', '/course/abc'):
             self.assertEqual(self.app.get(path).status_code, 404, path)
 
+    def test_contact_page(self):
+        response = self.app.get('/contact')
+        self.assertEqual(response.status_code, 200)
+        self.assertIn(b'Contact Us', response.data)
+        self.assertIn(b'Course Explainer Team', response.data)
+        self.assertIn(b'href="mailto:info@example.com"', response.data)
+        self.assertIn(b'123 Learning Street', response.data)
+        self.assertIn(b'<address>', response.data)
+
+    def test_contact_social_links(self):
+        from models import contact_info
+        response = self.app.get('/contact')
+        self.assertTrue(contact_info.social_links)
+        for link in contact_info.social_links:
+            self.assertIn(f'href="{link.url}"'.encode(), response.data)
+        self.assertIn(b'rel="noopener noreferrer"', response.data)
+        self.assertIn(b'opens in a new tab', response.data)
+
+    def test_contact_nav_link(self):
+        response = self.app.get('/')
+        self.assertIn(b'href="/contact"', response.data)
+        response = self.app.get('/contact')
+        self.assertIn(b'aria-current="page"', response.data)
+
+    def test_contact_empty_states(self):
+        import views
+        from models import ContactInfo
+        original = views.contact_info
+        try:
+            views.contact_info = ContactInfo(name="", email="")
+            response = self.app.get('/contact')
+            self.assertEqual(response.status_code, 200)
+            self.assertIn(b'Contact details are not available right now.', response.data)
+            self.assertIn(b'No social media links available yet.', response.data)
+            self.assertNotIn(b'<dl', response.data)
+        finally:
+            views.contact_info = original
+
+    def test_contact_post_not_allowed(self):
+        self.assertEqual(self.app.post('/contact').status_code, 405)
+
 if __name__ == '__main__':
     unittest.main()

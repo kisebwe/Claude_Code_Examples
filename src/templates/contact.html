@@ -1,0 +1,50 @@
+{% extends 'layout.html' %}
+
+{% block title %}Contact{% endblock %}
+
+{% block content %}
+<div class="contact-page">
+    <h1>Contact Us</h1>
+    <p>Get in touch with the Course Explainer team.</p>
+
+    <section class="contact-details" aria-labelledby="contact-details-heading">
+        <h2 id="contact-details-heading">Contact details</h2>
+        {% if contact and (contact.name or contact.email or contact.address) %}
+        <dl class="contact-list">
+            {% if contact.name %}
+            <dt>Name</dt>
+            <dd>{{ contact.name }}</dd>
+            {% endif %}
+            {% if contact.email %}
+            <dt>Email</dt>
+            <dd><a href="mailto:{{ contact.email }}">{{ contact.email }}</a></dd>
+            {% endif %}
+            {% if contact.address %}
+            <dt>Address</dt>
+            <dd>
+                <address>
+                    {% for line in contact.address %}{{ line }}{% if not loop.last %}<br>{% endif %}
+                    {% endfor %}
+                </address>
+            </dd>
+            {% endif %}
+        </dl>
+        {% else %}
+        <p class="empty-state">Contact details are not available right now.</p>
+        {% endif %}
+    </section>
+
+    <section class="social-links" aria-labelledby="social-links-heading">
+        <h2 id="social-links-heading">Follow us</h2>
+        {% if contact and contact.social_links %}
+        <ul>
+            {% for link in contact.social_links %}
+            <li><a href="{{ link.url }}" target="_blank" rel="noopener noreferrer" aria-label="{{ link.label }} (opens in a new tab)">{{ link.label }}</a></li>
+            {% endfor %}
+        </ul>
+        {% else %}
+        <p class="empty-state">No social media links available yet.</p>
+        {% endif %}
+    </section>
+</div>
+{% endblock %}

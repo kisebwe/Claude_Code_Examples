@@ -66,3 +66,32 @@ h1 {
     bottom: 0;
     width: 100%;
 }
+/* nav: current page */
+.main-nav a[aria-current="page"] { text-decoration:underline; background:rgba(255,255,255,0.1); }
+
+/* contact page */
+.contact-page h2 { font-size:22px; margin:28px 0 12px; }
+.contact-list { display:grid; grid-template-columns:max-content 1fr; gap:10px 24px; margin:0; }
+.contact-list dt { font-weight:700; color:#37474f; }
+.contact-list dd { margin:0; color:#444; }
+.contact-list address { font-style:normal; line-height:1.6; }
+.contact-page a { color:#2a6fb6; text-decoration:underline; }
+.contact-page a:focus-visible, .main-nav a:focus-visible { outline:2px solid #2a6fb6; outline-offset:2px; }
+.social-links ul { list-style:none; padding:0; margin:0; display:flex; flex-wrap:wrap; gap:10px; }
+.social-links li a { display:inline-block; padding:8px 16px; border:1px solid #2a6fb6; border-radius:999px; font-weight:600; }
+.social-links li a:hover { background:#eaf2fb; }
+.empty-state { color:#666; font-style:italic; }
+
+@media (max-width:600px) {
+  .contact-list { grid-template-columns:1fr; gap:4px; }
+  .contact-list dd { margin-bottom:10px; }
+  .social-links ul { flex-direction:column; }
+  .social-links li a { display:block; min-height:44px; line-height:26px; text-align:center; }
+}
+
+/* header: keep nav within narrow viewports */
+@media (max-width:600px) {
+  .header-inner { flex-wrap:wrap; gap:8px; }
+  .site-title { font-size:22px; }
+  .main-nav { flex-wrap:wrap; gap:4px; }
+}
