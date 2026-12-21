@@ -6,12 +6,20 @@
 <div class="course-details">
     <h1>{{ course.title }}</h1>
     <p>{{ course.description }}</p>
-    <h2>Instructor: {{ course.instructor }}</h2>
-    <h3>Duration: {{ course.duration }}</h3>
-    <h4>Topics Covered:</h4>
-    <ul>
+    <dl class="course-meta">
+        <div>
+            <dt>Instructor</dt>
+            <dd>{{ course.instructor }}</dd>
+        </div>
+        <div>
+            <dt>Duration</dt>
+            <dd>{{ course.duration }}</dd>
+        </div>
+    </dl>
+    <h2>Topics Covered</h2>
+    <ul class="pill-list" aria-label="Topics">
         {% for topic in course.topics %}
-            <li>{{ topic }}</li>
+            <li class="pill">{{ topic }}</li>
         {% endfor %}
     </ul>
 </div>

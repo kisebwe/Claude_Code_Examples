@@ -1,22 +1,67 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
-    <title>Course Explainer</title>
-</head>
-<body>
-    {% include 'layout.html' %}
-    <div class="container">
-        <h1>Welcome to the Course Explainer</h1>
-        <p>This application provides an overview of various courses available.</p>
-        <h2>Available Courses</h2>
-        <ul>
-            {% for course in courses %}
-            <li><a href="{{ url_for('course', course_id=loop.index) }}">{{ course.title }}</a></li>
-            {% endfor %}
-        </ul>
+{% extends 'layout.html' %}
+
+{% block title %}Home | Course Explainer{% endblock %}
+
+{% block content %}
+<section class="hero" aria-labelledby="hero-title">
+    <h1 id="hero-title">Welcome to the Course Explainer</h1>
+    <p class="hero-sub">Clear, practical overviews of our courses. Find the right one, see who teaches it and what you will learn.</p>
+    <div class="hero-actions">
+        <a class="btn btn-primary" href="#courses">Browse courses</a>
+        {% if courses %}
+        <span class="hero-count">{{ courses|length }} courses available</span>
+        {% endif %}
     </div>
-</body>
-</html>
+</section>
+
+<section id="courses" class="courses" aria-labelledby="courses-title">
+    <h2 id="courses-title">Available Courses</h2>
+
+    {% if courses %}
+    <ul class="course-grid" role="list">
+        {% for course in courses %}
+        {% set course_url = url_for('course', course_id=loop.index) %}
+        <li>
+            <article class="card course-card">
+                <h3 class="card-title"><a href="{{ course_url }}">{{ course.title }}</a></h3>
+                <p class="card-description">{{ course.description }}</p>
+
+                <dl class="card-meta">
+                    {% if course.instructor %}
+                    <div>
+                        <dt>Instructor</dt>
+                        <dd>{{ course.instructor }}</dd>
+                    </div>
+                    {% endif %}
+                    {% if course.duration %}
+                    <div>
+                        <dt>Duration</dt>
+                        <dd>{{ course.duration }}</dd>
+                    </div>
+                    {% endif %}
+                </dl>
+
+                {% if course.topics %}
+                <ul class="pill-list" aria-label="Topics">
+                    {% for topic in course.topics[:3] %}
+                    <li class="pill">{{ topic }}</li>
+                    {% endfor %}
+                    {% if course.topics|length > 3 %}
+                    <li class="pill pill-more">+{{ course.topics|length - 3 }} more</li>
+                    {% endif %}
+                </ul>
+                {% endif %}
+
+                <a class="btn btn-secondary card-link" href="{{ course_url }}">View course<span class="visually-hidden">: {{ course.title }}</span> <span aria-hidden="true">→</span></a>
+            </article>
+        </li>
+        {% endfor %}
+    </ul>
+    {% else %}
+    <div class="card empty-state-card" role="status">
+        <p class="empty-state-title">No courses available yet.</p>
+        <p>Please check back soon, or <a href="{{ url_for('contact') }}">contact us</a> if you have questions.</p>
+    </div>
+    {% endif %}
+</section>
+{% endblock %}

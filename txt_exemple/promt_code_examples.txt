@@ -42,3 +42,7 @@ Good for architecture guidance
 Code review skills
 
 ## Skills vs subagent vs MCP vs slash command
+
+## git à regarder wshoson : https://github.com/wshobson/agents
+
+## /plugin to see the list plugins. => /plugin => wshoson/agents (will show all the plugin in the market place)
